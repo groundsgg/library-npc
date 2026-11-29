@@ -13,7 +13,10 @@ import net.minestom.server.MinecraftServer
 import net.minestom.server.coordinate.Point
 import net.minestom.server.coordinate.Pos
 import net.minestom.server.entity.MetadataDef
+import net.minestom.server.network.packet.server.play.BundlePacket
+import net.minestom.server.network.packet.server.play.DestroyEntitiesPacket
 import net.minestom.server.network.packet.server.play.EntityMetaDataPacket
+import net.minestom.server.network.packet.server.play.SpawnEntityPacket
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 
@@ -42,12 +45,39 @@ class NpcPresentationPacketTest {
             try {
                 val personal =
                     (drive(fixture, personalStart.ready()) as NpcPresentationResult.Ready).handle
+                a.connection.packets.clear()
                 drive(fixture, personal.publish())
                 val privateParts =
                     fixture.instance.entities.filterIsInstance<NpcItemDisplay>().filter {
                         it !in common
                     }
                 assertEquals(2, privateParts.size)
+                val packets = a.connection.packets.toList()
+                val bundleStart = packets.indexOfFirst { it is BundlePacket }
+                val bundleEnd = packets.indexOfLast { it is BundlePacket }
+                val sharedIds = common.map { it.entityId }
+                val privateIds = privateParts.map { it.entityId }
+                assertTrue(bundleStart >= 0 && bundleEnd > bundleStart)
+                assertTrue(
+                    packets
+                        .subList(bundleStart + 1, bundleEnd)
+                        .filterIsInstance<DestroyEntitiesPacket>()
+                        .flatMap { it.entityIds() }
+                        .containsAll(sharedIds)
+                )
+                assertTrue(
+                    packets
+                        .subList(bundleStart + 1, bundleEnd)
+                        .filterIsInstance<SpawnEntityPacket>()
+                        .map { it.entityId() }
+                        .containsAll(privateIds)
+                )
+                val inside = packets.subList(bundleStart + 1, bundleEnd)
+                assertTrue(
+                    inside.indexOfFirst { it is SpawnEntityPacket } <
+                        inside.indexOfFirst { it is DestroyEntitiesPacket }
+                )
+                assertTrue(b.connection.packets.none { it is BundlePacket })
                 for (part in privateParts) {
                     val scale =
                         a.connection.packets

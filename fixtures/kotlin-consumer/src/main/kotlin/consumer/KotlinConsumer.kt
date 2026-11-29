@@ -33,6 +33,22 @@ fun gesture(parent: NpcHandle, player: Player): CompletionStage<Void> {
     }
 }
 
+fun nameplate(player: Player) {
+    val label =
+        gg.grounds.npc.minestom.nameplate.NpcNameplate(
+            net.kyori.adventure.text.Component.text("Guide")
+        ) {
+            it.lineWidth = 160
+        }
+    label.setAudience { it === player }
+    label.refreshAudience()
+    label.hideFor(player)?.use {}
+    label.translateFor(player, net.minestom.server.coordinate.Vec.ZERO, 5)?.use {}
+    label.poseFor(player, net.minestom.server.coordinate.Pos.ZERO, 5, 5)?.use {
+        it.update(net.minestom.server.coordinate.Pos.ZERO, 0)
+    }
+}
+
 fun main() {
     listOf(
             "npc-core" to NpcModel::class.java,

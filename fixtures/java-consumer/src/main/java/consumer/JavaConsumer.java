@@ -46,6 +46,23 @@ public final class JavaConsumer {
             });
   }
 
+  public static void nameplate(net.minestom.server.entity.Player player) throws Exception {
+    var label =
+        new gg.grounds.npc.minestom.nameplate.NpcNameplate(
+            net.kyori.adventure.text.Component.text("Guide"), meta -> meta.setLineWidth(160));
+    label.setAudience(viewer -> viewer == player);
+    label.refreshAudience();
+    try (var hidden = label.hideFor(player);
+        var translated = label.translateFor(player, net.minestom.server.coordinate.Vec.ZERO, 5);
+        var pose = label.poseFor(player, net.minestom.server.coordinate.Pos.ZERO, 5, 5)) {
+      if (pose != null) pose.update(net.minestom.server.coordinate.Pos.ZERO, 0);
+    }
+    var plain =
+        new gg.grounds.npc.minestom.nameplate.NpcNameplate(
+            net.kyori.adventure.text.Component.text("Guide"));
+    try (var pose = plain.poseFor(player, net.minestom.server.coordinate.Pos.ZERO, 0)) {}
+  }
+
   public static void main(String[] args) {
     origin("npc-core", NpcModel.class);
     origin("npc-minestom", gg.grounds.npc.minestom.NpcRenderer.class);
