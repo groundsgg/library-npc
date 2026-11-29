@@ -140,6 +140,26 @@ public final class gg/grounds/npc/minestom/error/NpcOperationException : java/la
 	public final fun getCode ()Ljava/lang/String;
 }
 
+public class gg/grounds/npc/minestom/nameplate/NpcNameplate : net/minestom/server/entity/Entity {
+	public fun <init> (Lnet/kyori/adventure/text/Component;)V
+	public fun <init> (Lnet/kyori/adventure/text/Component;Ljava/util/function/Consumer;)V
+	public synthetic fun <init> (Lnet/kyori/adventure/text/Component;Ljava/util/function/Consumer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun hideFor (Lnet/minestom/server/entity/Player;)Ljava/lang/AutoCloseable;
+	public final fun poseFor (Lnet/minestom/server/entity/Player;Lnet/minestom/server/coordinate/Pos;I)Lgg/grounds/npc/minestom/nameplate/NpcNameplate$PoseLease;
+	public final fun poseFor (Lnet/minestom/server/entity/Player;Lnet/minestom/server/coordinate/Pos;II)Lgg/grounds/npc/minestom/nameplate/NpcNameplate$PoseLease;
+	public static synthetic fun poseFor$default (Lgg/grounds/npc/minestom/nameplate/NpcNameplate;Lnet/minestom/server/entity/Player;Lnet/minestom/server/coordinate/Pos;IIILjava/lang/Object;)Lgg/grounds/npc/minestom/nameplate/NpcNameplate$PoseLease;
+	public final fun refreshAudience ()V
+	public final fun setAudience (Ljava/util/function/Predicate;)V
+	public fun spawn ()V
+	public final fun translateFor (Lnet/minestom/server/entity/Player;Lnet/minestom/server/coordinate/Point;I)Ljava/lang/AutoCloseable;
+	public fun updateNewViewer (Lnet/minestom/server/entity/Player;)V
+}
+
+public abstract interface class gg/grounds/npc/minestom/nameplate/NpcNameplate$PoseLease : java/lang/AutoCloseable {
+	public abstract fun close ()V
+	public abstract fun update (Lnet/minestom/server/coordinate/Pos;I)V
+}
+
 public final class gg/grounds/npc/minestom/presentation/NpcPresentationChannel : java/lang/Enum {
 	public static final field FOLLOW_SHARED Lgg/grounds/npc/minestom/presentation/NpcPresentationChannel;
 	public static final field PRIVATE Lgg/grounds/npc/minestom/presentation/NpcPresentationChannel;

@@ -17,6 +17,7 @@ import java.util.concurrent.CancellationException
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.CompletionStage
 import java.util.concurrent.atomic.AtomicBoolean
+import net.minestom.server.network.packet.server.play.BundlePacket
 import net.minestom.server.timer.Task
 import net.minestom.server.timer.TaskSchedule
 
@@ -167,9 +168,17 @@ internal class NpcPersonalPresentation(
                             renderer.control.inheritViewerAdmissionNow(options.player)
                         renderer.control.applyPersonalVisualNow(options.player, visual)
                         renderNow()
-                        if (!owner.engine.suppressViewer(options.player, this) { live() })
-                            return@Runnable
-                        operation.run()
+                        // Leave room under the client bundle packet limit for large models.
+                        val bundle = owner.request.model.parts.size <= 512
+                        val connection = options.player.playerConnection
+                        if (bundle) connection.sendPacket(BundlePacket())
+                        try {
+                            operation.run()
+                            if (!owner.engine.suppressViewer(options.player, this) { live() })
+                                return@Runnable
+                        } finally {
+                            if (bundle) connection.sendPacket(BundlePacket())
+                        }
                         val entered =
                             synchronized(lock) {
                                 if (closing.get()) false
