@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/groundsgg/library-npc/compare/v2.0.0...v2.1.0) (2026-11-29)
+
+
+### Features
+
+* **minestom:** add viewer-scoped nameplate leases ([#16](https://github.com/groundsgg/library-npc/issues/16)) ([06ee6c0](https://github.com/groundsgg/library-npc/commit/06ee6c0a39f0bcccbf875a783b171500286df8c7))
+
 ## [2.0.0](https://github.com/groundsgg/library-npc/compare/v1.1.0...v2.0.0) (2026-11-19)
 
 
